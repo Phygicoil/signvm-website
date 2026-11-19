@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Signet 01 · HANNON TAN</title>
-<meta name="description" content="Signet 01 by Jim Hannon-Tan. A ring that signs. Sterling silver. Founding Edition of 10. Request allocation.">
+<meta name="description" content="Signet 01 by Jim Hannon-Tan. A ring that seals your word. Sterling silver. Founding Edition of ten.">
 <link rel="canonical" href="https://www.hannontan.com/">
 <meta property="og:title" content="Signet 01 · HANNON TAN">
-<meta property="og:description" content="A signet ring that signs. Jim Hannon-Tan, 2026.">
+<meta property="og:description" content="A ring that seals your word. Jim Hannon-Tan, 2026.">
 <meta property="og:url" content="https://www.hannontan.com/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.hannontan.com/images/s01/share.jpg">
-<meta name="twitter:image" content="https://www.hannontan.com/images/s01/share.jpg">
+<meta property="og:image" content="https://www.hannontan.com/images/s01/share-spiral.jpg">
+<meta name="twitter:image" content="https://www.hannontan.com/images/s01/share-spiral.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F7F5F1">
+<meta name="theme-color" content="#0B0B0B">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -21,37 +21,45 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>
-/* One object, one line, one action. Nothing else. A placeholder that says only what is certain:
-   the ring, its name, its idea, the edition and how to ask for one. */
+/* Holding page, until the photographs are published. The face of the ring as one unbroken line,
+   where the photograph will be. Below it, the home page's two rows: the name beside the idea,
+   then the edition and how to ask for one. Geist only. */
 :root {
-  --paper: #F5F3EF;
-  --plate: #ECE7E0;
-  --ink: #111111;
-  --ink-2: #6B6862;
-  --ink-3: #B4B1AB;
-  --line: #8C8A86;
-  --rule: #DFDBD4;
-  --hover: #ECE9E3;
-  --scrim: rgba(0, 0, 0, 0.3);
+  --paper: #0B0B0B;
+  --plate: transparent;
+  --panel: #181716;
+  --ink: #F3EFE8;
+  --ink-2: #A59E94;
+  --ink-3: #857F76;
+  --line: #7B7975;
+  --rule: #3F3C3A;
+  --hover: #D8D2C8;
+  --error: #E8A08C;
+  --scrim: rgba(0, 0, 0, 0.6);
   --sans: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --fs-t: 34px;
+  /* Type: three sizes only. 40px for the title (32px on phones), 16px for text, 12px for
+     everything small. All of it sits on lines 26px apart. Small type is nudged down by --sit
+     so its baseline lands on the same line as 16px text beside it. */
   --fs: 16px;
   --fs-s: 12px;
-  --fs-l: var(--fs);
-  --fs-m: var(--fs);
+  --line: 26px;
+  --sit: 1px;
+  --sit-title: 4px;
   --track: 0.12em;
   --m: 20px;
-  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-7: 32px; --s-8: 48px; --s-9: 64px; --s-10: 96px; --s-11: 144px;
-  --read: 34em;
-  color-scheme: light;
+  /* The column. On a desktop it narrows to the height of the screen, so the square photograph is
+     seen whole without scrolling, and never drops below 860px, where the two columns still fit. */
+  --w: min(100%, clamp(860px, calc(100vh - 80px), 1040px));
+  color-scheme: dark;
 }
-@media (min-width: 960px) { :root { --fs-t: 32px; --m: 40px; } }
+@supports (height: 100svh) { :root { --w: min(100%, clamp(860px, calc(100svh - 80px), 1040px)); } }
+@media (min-width: 960px) { :root { --m: 40px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html:has(dialog[open]) { overflow: hidden; }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
-  font: 400 var(--fs)/1.6 var(--sans);
+  font: 400 var(--fs)/var(--line) var(--sans);
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   font-synthesis: none;
 }
@@ -59,60 +67,64 @@ img { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
 button, input, textarea, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+a { color: inherit; }
 .p { margin: 0; max-width: 34em; text-wrap: pretty; }
-.nowrap { white-space: nowrap; }
 .small { font-size: var(--fs-s); font-weight: 500; letter-spacing: var(--track); text-transform: uppercase; }
 .dlg__name { letter-spacing: var(--track); font-size: var(--fs-s); }
 
 /* ---------- Header ---------- */
-.bar { display: flex; justify-content: space-between; align-items: baseline; padding-top: 22px; box-sizing: border-box; height: 64px; margin: 0; padding-inline: var(--m); }
-.bar__link { color: var(--ink); text-decoration: none; padding: 12px 0 12px 16px; line-height: 1; }
-/* The logo is cut to its own edges and set to the cap height of HANNON TAN, sitting on the same baseline. */
-.bar__x { display: inline-block; height: 0.71em; width: calc(0.71em * 21.044 / 19.5); vertical-align: baseline; overflow: visible; }
-@media (hover: hover) { .bar__link:hover { color: var(--ink-2); } }
+/* Lines up with the column. From 1280px it sits apart at the screen edge. */
+.bar { display: flex; align-items: baseline; height: 64px; width: var(--w); margin-inline: auto; padding-top: 22px; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 1280px) { .bar { width: auto; padding-inline: max(var(--m), env(safe-area-inset-left, 0px)) max(var(--m), env(safe-area-inset-right, 0px)); } }
 
-/* ---------- The object ---------- */
-.hero { display: flex; justify-content: center; align-items: center; min-height: calc(100svh - 64px - 72px); padding: var(--s-4) var(--m) var(--s-7); }
-.work { width: min(100%, 600px); }
-@media (min-width: 720px) { .work { width: min(720px, calc(100vh - 420px), calc(100svh - 420px)); min-width: 440px; } }
-.plate { margin: 0; width: 100%; aspect-ratio: 1; background: var(--plate); overflow: hidden; }
-.plate img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 69%; }
+/* ---------- Page ---------- */
+.wrap { width: var(--w); margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
+/* The drawing fills the square the photograph will take. Its line starts at the tail, bottom left,
+   and winds in to the centre: 47 straight runs on a 23-step grid, square corners and ends. */
+.plate { position: relative; margin: 0; aspect-ratio: 1; }
+.spiral { display: block; width: 100%; height: 100%; color: var(--ink); }
+.spiral path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.cols { padding-block: 40px 72px; }
+/* Two rows on one grid, the heading on the left, its content on the right.
+   The right column starts at the centre of the photograph. Row one: the title on lines 1-2 and the
+   name on line 3; the first paragraph's first line on the title's baseline. Row two, under a rule:
+   the label beside the edition names, their values on the next line, then the button. */
+.row { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; align-items: start; }
+.row + .row { margin-top: calc(var(--line) * 2); padding-top: calc(var(--line) - 1px); border-top: 1px solid var(--rule); }
+.title { position: relative; top: var(--sit-title, 0px); margin: 0; font-size: 40px; font-weight: 500; line-height: calc(var(--line) * 2); letter-spacing: -0.03em; }
+.maker { position: relative; top: var(--sit); margin: 0; font-size: var(--fs-s); color: var(--ink-2); letter-spacing: .01em; }
+.about .p { margin-top: var(--line); color: var(--ink-2); }
+.about .seal { color: var(--ink); }
+.label { position: relative; top: var(--sit); margin: 0; font-size: var(--fs-s); line-height: var(--line); letter-spacing: var(--track); text-transform: uppercase; color: var(--ink-2); font-weight: 500; }
+.terms { display: grid; grid-template-columns: repeat(2, auto); justify-content: space-between; gap: 24px; margin: 0; font-variant-numeric: tabular-nums; }
+.terms dt { position: relative; top: var(--sit); font-size: var(--fs-s); color: var(--ink-2); }
+.terms dd { margin: 0; }
+.offer .cta { margin-top: var(--line); height: calc(var(--line) * 2); }
+@media (max-width: 760px) {
+  .cols { padding-block: 32px 56px; }
+  .row { grid-template-columns: 1fr; }
+  .offer .terms { margin-top: var(--line); }
+}
+@media (max-width: 520px) {
+  .title { font-size: 32px; }
+  .dlg__title { font-size: 32px; }
+  .terms { grid-template-columns: 1fr; gap: 0; }
+  .terms div { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+  .terms dt { top: 0; }
+  .terms dd { margin: 0; }
+}
 
-/* Everything hangs from the plate's left edge. The facts sit as short columns,
-   so they read across like a catalogue line, not down like a list. */
-.caption { margin-top: var(--s-6); }
-.title { margin: 0; font-size: var(--fs-t); font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; }
-.line { margin: var(--s-2) 0 0; color: var(--ink-2); }
-.caption__offer { margin-top: var(--s-6); padding-top: var(--s-4); border-top: 1px solid var(--rule); }
-.terms { display: grid; grid-template-columns: repeat(2, max-content); column-gap: var(--s-8); margin: 0; font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums; }
-.terms div { display: block; }
-.terms dt { color: var(--ink-2); }
-.terms dd { margin: 2px 0 0; }
-.act { display: flex; margin-top: var(--s-6); }
-.act .cta--main { width: auto; padding-inline: var(--s-8); height: 44px; }
-@media (max-width: 560px) {
-  .terms { column-gap: var(--s-6); }
+/* ---------- Footer ---------- */
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 16px; padding-block: 8px calc(36px + env(safe-area-inset-bottom, 0px)); font-size: var(--fs-s); line-height: 1; color: var(--ink-2); }
+.foot > span { white-space: nowrap; }
+.foot__right { display: flex; align-items: center; gap: 18px; }
+.foot a { text-decoration: none; }
+/* The icons stay 15px; the area that takes a tap is 33 by 44px, pulled back so nothing moves. */
+.soc { display: inline-flex; align-items: center; justify-content: center; width: 33px; height: 44px; margin: -14px -9px; color: var(--ink-2); }
+.soc svg { width: 15px; height: 15px; display: block; }
+@media (hover: hover) {
+  .soc:hover { color: var(--ink); }
 }
-@media (max-width: 380px) {
-  .act, .act .cta--main { width: 100%; }
-}
-  .caption__offer { justify-items: stretch; text-align: left; }
-  .terms div { justify-content: flex-start; }
-  .terms dt { min-width: 6.5em; }
-  .act, .act .cta--main { width: 100%; }
-}
-.cta--main { width: 240px; max-width: 100%; }
-
-.foot { margin: 0; padding: var(--s-4) var(--m) var(--s-6); color: var(--ink-2); font-size: var(--fs-s); line-height: 1.6; text-align: center; }
-.foot__in { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); width: min(100%, 600px); margin: 0 auto; text-align: left; }
-.foot__link { color: var(--ink); text-decoration: none; }
-.foot__type { color: var(--ink-2); }
-.foot__arrow { display: inline-block; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
-@media (hover: hover) { .foot__link:hover .foot__arrow { transform: translate(2px, -2px); } }
-@media (hover: hover) { .foot__link:hover { text-decoration: underline; text-underline-offset: 3px; } }
-@media (min-width: 720px) { .foot__in { width: min(720px, calc(100vh - 420px), calc(100svh - 420px)); min-width: 440px; } }
-.note { margin: 0; color: var(--ink-2); font-size: var(--fs-s); line-height: 1.5; }
-.opt-tag { color: var(--ink-3); }
 
 /* ---------- Enquiry ---------- */
 .enquiry {
@@ -122,6 +134,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
   background: var(--paper); color: var(--ink);
 }
 .enquiry::backdrop { background: var(--scrim); }
+/* As a panel over the page it takes a solid panel colour, a step up from the page, so its edge shows. Full screen, it stays on paper. */
+@media (min-width: 641px) { .enquiry { background: var(--panel); } }
 @media (max-width: 640px) {
   .enquiry { width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; }
 }
@@ -131,7 +145,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 .dlg__bar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding-top: 12px; }
 .dlg__name { font-weight: 500; font-variant-numeric: tabular-nums; }
-.dlg__close { appearance: none; padding: 10px 0 10px 16px; border: 0; background: none; color: var(--ink); font-size: 13px; cursor: pointer; }
+.dlg__close { appearance: none; padding: 10px 0 10px 16px; border: 0; background: none; color: var(--ink); font-size: var(--fs-s); cursor: pointer; }
 @media (hover: hover) { .dlg__close:hover { text-decoration: underline; text-underline-offset: 3px; } }
 .textbtn {
   appearance: none; padding: 10px 0; border: 0; background: none; color: var(--ink); cursor: pointer;
@@ -141,11 +155,11 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .dlg__intro .p { color: var(--ink-2); }
 .done { display: grid; row-gap: 8px; padding-bottom: 8px; }
 .done .cta { margin-top: 24px; }
-.dlg__title { margin: 0; font-size: 32px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; }
+.dlg__title { margin: 0; font-size: 40px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; }
 .dlg__title:focus { outline: none; }
 .form { display: grid; row-gap: 22px; padding-top: 22px; border-top: 1px solid var(--rule); }
 .field { display: grid; row-gap: 2px; min-width: 0; }
-.flabel { color: var(--ink-2); font-size: 13px; line-height: 1.5; }
+.flabel { color: var(--ink-2); font-size: var(--fs-s); line-height: 1.5; }
 .flabel .opt-tag { color: var(--ink-3); margin-left: 4px; }
 .hint { margin: 0; color: var(--ink-2); font-size: var(--fs-s); line-height: 1.5; }
 .input {
@@ -153,7 +167,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   background-color: transparent; color: var(--ink); font-size: 16px; line-height: 1.4;
 }
 .input:focus { outline: none; border-bottom-color: var(--ink); box-shadow: none; }
-.input::placeholder { color: var(--line); opacity: 1; }
+.input::placeholder { color: var(--ink-3); opacity: 1; }
 textarea.input { min-height: 72px; resize: vertical; }
 @media (hover: hover) and (pointer: fine) { .input { font-size: var(--fs); line-height: 1.55; } }
 
@@ -169,22 +183,20 @@ textarea.input { min-height: 72px; resize: vertical; }
 .status { margin: 0; }
 .status:empty { display: none; }
 .status[data-kind="note"] { color: var(--ink-2); }
+.status[data-kind="error"] { color: var(--error); }
+.input[aria-invalid="true"] { border-bottom-color: var(--error); }
 
 @media (hover: hover) {
-  .cta:not(:disabled):hover { background: #2E2F33; }
+  .cta:not(:disabled):hover { background: var(--hover); }
 }
 
-/* Arrival: the photograph settles first, then the words in reading order. Everything is visible
+/* Arrival: the line draws itself once, from the tail to the centre, while the words come in. Everything is visible
    without it; reduced motion skips it entirely. */
 @media (prefers-reduced-motion: no-preference) {
-  .plate img { animation: settle 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .caption { animation: arrive 1s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .caption { animation-delay: 0.35s; }
-  .hero > .material { animation-delay: 0.48s; }
-  .hero > .terms { animation-delay: 0.55s; }
-  .hero > .act { animation-delay: 0.6s; }
+  .spiral path { animation: draw 16s cubic-bezier(0.4, 0, 0.2, 1) 0.5s both; }
+  .cols { animation: arrive 1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both; }
 }
-@keyframes settle { from { opacity: 0; transform: scale(1.035); } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
 @keyframes arrive { from { opacity: 0; transform: translateY(6px); } }
 
 /* Motion otherwise only answers an action: the enquiry opening. */
@@ -201,36 +213,47 @@ textarea.input { min-height: 72px; resize: vertical; }
 </head>
 <body>
 
-<header class="bar small"><span>HANNON TAN</span><a class="bar__link" href="https://x.com/phygicoil" rel="me noopener" target="_blank" aria-label="Jim Hannon-Tan on X"><svg class="bar__x" viewBox="1.254 2.25 21.044 19.5" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></header>
+<header class="bar small"><span>HANNON TAN</span></header>
 
-<main>
-  <section class="hero" aria-labelledby="name">
-    <div class="work">
-      <figure class="plate">
-        <img src="/images/s01/one.jpg" width="1286" height="1870" alt="Signet 01 in polished sterling silver standing face up on a pale surface, the twelve-turn labyrinth on its square face">
-      </figure>
-      <div class="caption">
-        <div class="caption__id">
-          <h1 class="title" id="name">Signet 01</h1>
-          <p class="line">A ring that signs.</p>
-        </div>
-        <div class="caption__offer">
-          <dl class="terms">
-            <div><dt>Material</dt><dd>925 sterling silver</dd></div>
-            <div><dt>Founding Edition</dt><dd>10 numbered pieces</dd></div>
-          </dl>
-          <div class="act">
-            <button class="cta cta--main" id="cta" type="button" data-open data-cta>Request allocation</button>
-            <noscript><p class="note">Please enable JavaScript to send an enquiry.</p></noscript>
-          </div>
-        </div>
+<main class="wrap">
+  <figure class="plate">
+    <svg class="spiral" viewBox="-1.95 -1.95 923.9 923.9" role="img" aria-label="The twelve-turn labyrinth on the face of Signet 01, drawn as a single unbroken line"><path d="M0 920 L920 920 L920 0 L0 0 L0 880 L880 880 L880 40 L40 40 L40 840 L840 840 L840 80 L80 80 L80 800 L800 800 L800 120 L120 120 L120 760 L760 760 L760 160 L160 160 L160 720 L720 720 L720 200 L200 200 L200 680 L680 680 L680 240 L240 240 L240 640 L640 640 L640 280 L280 280 L280 600 L600 600 L600 320 L320 320 L320 560 L560 560 L560 360 L360 360 L360 520 L520 520 L520 400 L400 400 L400 480 L480 480 L480 440 L440 440" pathLength="1" fill="none" stroke="currentColor" stroke-width="3.9" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+  </figure>
+
+  <div class="cols">
+    <section class="row about" aria-labelledby="name">
+      <div>
+        <h1 class="title" id="name">Signet 01</h1>
+        <p class="maker">Jim Hannon-Tan, 2026</p>
       </div>
-    </div>
-  </section>
+      <div>
+        <p class="p seal">A ring that seals your word.</p>
+        <p class="p">A signet once pressed its owner&rsquo;s mark into wax. Signet 01 seals again.</p>
+        <p class="p">Write a sentence on your phone and touch the ring to it. The ring signs those exact words, creating a dated public record anyone can check.</p>
+      </div>
+    </section>
 
+    <section class="row offer" aria-labelledby="edition">
+      <h2 class="label" id="edition">Founding Edition</h2>
+      <div>
+        <dl class="terms">
+          <div><dt>Material</dt><dd>Sterling silver</dd></div>
+          <div><dt>Edition</dt><dd>Ten numbered rings</dd></div>
+        </dl>
+        <button class="cta" id="cta" type="button" data-open data-cta>Enquire</button>
+        <noscript><p class="p" style="margin-top:12px;color:var(--ink-2)">Please enable JavaScript to send an enquiry.</p></noscript>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <span>&copy;2026 &middot; Adelaide, Australia</span>
+    <span class="foot__right">
+      <a class="soc" href="https://x.com/phygicoil" target="_blank" rel="me noopener" aria-label="Jim Hannon-Tan on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="soc" href="https://www.instagram.com/hannontan" target="_blank" rel="noopener" aria-label="HANNON TAN on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </span>
+  </footer>
 </main>
-
-<footer class="foot"><div class="foot__in"><span>©2026 · Adelaide, Australia</span><a class="foot__link" href="/signet-01-monograph.pdf" target="_blank" rel="noopener">Monograph <span class="foot__type">(PDF)</span> <span class="foot__arrow" aria-hidden="true">↗</span></a></div></footer>
 
 <dialog class="enquiry" id="enquiry" aria-labelledby="enq-title">
   <div class="dlg">
@@ -239,7 +262,7 @@ textarea.input { min-height: 72px; resize: vertical; }
       <button class="dlg__close" id="close" type="button">Close</button>
     </div>
     <div class="dlg__intro" id="enq-intro">
-      <h2 class="dlg__title" id="enq-title" tabindex="-1">Request allocation</h2>
+      <h2 class="dlg__title" id="enq-title" tabindex="-1">Enquire</h2>
       <p class="p">For one of ten Founding Edition rings. Jim replies personally.</p>
     </div>
     <form class="form" id="enquiry-form" novalidate>
@@ -438,3 +461,4 @@ textarea.input { min-height: 72px; resize: vertical; }
 </script>
 </body>
 </html>
+

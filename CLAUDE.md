@@ -35,6 +35,7 @@ The website of HANNON TAN, Jim Hannon-Tan's design studio, and its first product
 
 ## How the pages are built
 - Each page is one self-contained HTML file with inline CSS and JS. No framework.
+- Since 19 Nov 2026 `index.html` is a holding page, until the photographs are published: dark ground (`#0B0B0B`), the ring's face as a twelve-turn spiral drawn as one line, then two rows (name beside "A ring that seals your word." and two paragraphs; Founding Edition beside Material, Edition and the enquiry button). No price, no photograph, no Monograph link (the PDF is still at `/signet-01-monograph.pdf`). Share image `public/images/s01/share-spiral.jpg`. The previous home page is commit e244bb6; the notes on the home page below describe that one. The working copy is `hannontan-com/index-holding.html`, outside this repository.
 - The home page has its own palette and sizes: paper `#F7F5F1`, plate `#EEEAE4`, ink `#000000`, ink-2 `#66625C`, rule `#E4E0D9`; a 30px title (40px from 960px), 15px text, statements at 16px (17px), labels in 11px tracked capitals. The notes below describe the older pages.
 - Typeface: the home page uses Geist only (400, 500, 600). Older pages use Instrument Sans. Light only.
 - Colours: paper `#FFFFFF`, plate `#EFF0F2` (behind photos), ink `#000000`, ink-2 `#696C72` (labels, captions, notes), rule `#E3E4E7`, line `#8C8F95`.
