@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Signet 01 · HANNON TAN</title>
-<meta name="description" content="Signet 01 by Jim Hannon-Tan. A ring that seals your word. Sterling silver. Founding Edition of ten.">
+<meta name="description" content="Signet 01 by Jim Hannon-Tan. Mark your word. Sterling silver, ten numbered rings.">
 <link rel="canonical" href="https://www.hannontan.com/">
 <meta property="og:title" content="Signet 01 · HANNON TAN">
-<meta property="og:description" content="A ring that seals your word. Jim Hannon-Tan, 2026.">
+<meta property="og:description" content="Mark your word. Jim Hannon-Tan, 2026.">
 <meta property="og:url" content="https://www.hannontan.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.hannontan.com/images/s01/share-spiral.jpg">
@@ -21,9 +21,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>
-/* Holding page, until the photographs are published. The face of the ring as one unbroken line,
-   where the photograph will be. Below it, the home page's two rows: the name beside the idea,
-   then the edition and how to ask for one. Geist only. */
+/* Holding page, until the photographs are published. The wordmark at the top left, one Enquire at the top right,
+   and the face of the ring as one thin unbroken line. Nothing else shows: the name, the line and
+   the footer under the drawing are kept in the markup but hidden (Jim, 30 Nov 2026). Everything a
+   visitor learns is in the enquiry panel, so the panel says what the ring is, gives the edition,
+   and asks enough to sort the enquiries. One screen, no scrolling. Geist only. */
 :root {
   --paper: #0B0B0B;
   --plate: transparent;
@@ -31,9 +33,11 @@
   --ink: #F3EFE8;
   --ink-2: #A59E94;
   --ink-3: #857F76;
-  --line: #7B7975;
+  --field: #7B7975;
   --rule: #3F3C3A;
   --hover: #D8D2C8;
+  /* The drawing sits a step below the type, so the words read first and the line stays quiet. */
+  --mark: #CAC4BA;
   --error: #E8A08C;
   --scrim: rgba(0, 0, 0, 0.6);
   --sans: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -47,12 +51,12 @@
   --sit-title: 4px;
   --track: 0.12em;
   --m: 20px;
-  /* The column. On a desktop it narrows to the height of the screen, so the square photograph is
-     seen whole without scrolling, and never drops below 860px, where the two columns still fit. */
-  --w: min(100%, clamp(860px, calc(100vh - 80px), 1040px));
+  /* The column, and with it the square drawing, is as wide as the screen is tall less the header
+     and a margin below, so the whole drawing is seen at once. */
+  --w: min(100%, clamp(280px, calc(100vh - 104px), 1040px));
   color-scheme: dark;
 }
-@supports (height: 100svh) { :root { --w: min(100%, clamp(860px, calc(100svh - 80px), 1040px)); } }
+@supports (height: 100svh) { :root { --w: min(100%, clamp(280px, calc(100svh - 104px), 1040px)); } }
 @media (min-width: 960px) { :root { --m: 40px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -73,58 +77,41 @@ a { color: inherit; }
 .dlg__name { letter-spacing: var(--track); font-size: var(--fs-s); }
 
 /* ---------- Header ---------- */
-/* Lines up with the column. From 1280px it sits apart at the screen edge. */
-.bar { display: flex; align-items: baseline; height: 64px; width: var(--w); margin-inline: auto; padding-top: 22px; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
-@media (min-width: 1280px) { .bar { width: auto; padding-inline: max(var(--m), env(safe-area-inset-left, 0px)) max(var(--m), env(safe-area-inset-right, 0px)); } }
+/* One line across the top of the screen: the wordmark on the left, the one way to ask on the right. */
+.bar { display: flex; justify-content: space-between; align-items: flex-start; height: 64px; padding-top: 10px; padding-inline: max(var(--m), env(safe-area-inset-left, 0px)) max(var(--m), env(safe-area-inset-right, 0px)); }
+.bar span { padding: 9px 0; line-height: var(--line); }
+.bar__cta { padding: 9px 0; font-size: var(--fs-s); font-weight: 500; line-height: var(--line); letter-spacing: var(--track); text-transform: uppercase; }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- Page ---------- */
-.wrap { width: var(--w); margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
+/* Fills what is left of the screen below the header; the drawing sits in the middle of it. */
+.wrap { width: var(--w); margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); padding-bottom: 40px; display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 64px); }
+@supports (height: 100svh) { .wrap { min-height: calc(100svh - 64px); } }
 /* The drawing fills the square the photograph will take. Its line starts at the tail, bottom left,
    and winds in to the centre: 47 straight runs on a 23-step grid, square corners and ends. */
 .plate { position: relative; margin: 0; aspect-ratio: 1; }
-.spiral { display: block; width: 100%; height: 100%; color: var(--ink); }
-.spiral path { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.cols { padding-block: 40px 72px; }
-/* Two rows on one grid, the heading on the left, its content on the right.
-   The right column starts at the centre of the photograph. Row one: the title on lines 1-2 and the
-   name on line 3; the first paragraph's first line on the title's baseline. Row two, under a rule:
-   the label beside the edition names, their values on the next line, then the button. */
-.row { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; align-items: start; }
-.row + .row { margin-top: calc(var(--line) * 2); padding-top: calc(var(--line) - 1px); border-top: 1px solid var(--rule); }
-.title { position: relative; top: var(--sit-title, 0px); margin: 0; font-size: 40px; font-weight: 500; line-height: calc(var(--line) * 2); letter-spacing: -0.03em; }
-.maker { position: relative; top: var(--sit); margin: 0; font-size: var(--fs-s); color: var(--ink-2); letter-spacing: .01em; }
-.about .p { margin-top: var(--line); color: var(--ink-2); }
-.about .seal { color: var(--ink); }
-.label { position: relative; top: var(--sit); margin: 0; font-size: var(--fs-s); line-height: var(--line); letter-spacing: var(--track); text-transform: uppercase; color: var(--ink-2); font-weight: 500; }
-.terms { display: grid; grid-template-columns: repeat(2, auto); justify-content: space-between; gap: 24px; margin: 0; font-variant-numeric: tabular-nums; }
-.terms dt { position: relative; top: var(--sit); font-size: var(--fs-s); color: var(--ink-2); }
-.terms dd { margin: 0; }
-.offer .cta { margin-top: var(--line); height: calc(var(--line) * 2); }
+.spiral { display: block; width: 100%; height: 100%; color: var(--mark); }
+/* A thin line: 2 units of the 920-unit square, about 2px on a desktop. On a small screen it is
+   drawn a little heavier in units so it stays about 1px and does not break up. */
+.spiral path { stroke-dasharray: 1; stroke-dashoffset: 0; stroke-width: 2; }
+@media (max-width: 700px) { .spiral path { stroke-width: 3; } }
+/* Three lines hanging from the drawing's left edge, each on the 26px grid: the name, then the
+   line it stands for, then a space and the way to ask. */
+.cols { padding-block: 40px 56px; }
+.name { margin: 0; font-size: var(--fs-s); line-height: var(--line); letter-spacing: var(--track); text-transform: uppercase; color: var(--ink-2); font-weight: 500; }
+.lead { margin: 0; font-size: 40px; font-weight: 500; line-height: calc(var(--line) * 2); letter-spacing: -0.03em; }
+.ask { margin: var(--line) 0 0; }
+.ask .textbtn { padding: 0; line-height: var(--line); }
 @media (max-width: 760px) {
-  .cols { padding-block: 32px 56px; }
-  .row { grid-template-columns: 1fr; }
-  .offer .terms { margin-top: var(--line); }
+  .cols { padding-block: 32px 48px; }
 }
 @media (max-width: 520px) {
-  .title { font-size: 32px; }
+  .lead { font-size: 32px; }
   .dlg__title { font-size: 32px; }
-  .terms { grid-template-columns: 1fr; gap: 0; }
-  .terms div { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--rule); }
-  .terms dt { top: 0; }
-  .terms dd { margin: 0; }
 }
 
 /* ---------- Footer ---------- */
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 16px; padding-block: 8px calc(36px + env(safe-area-inset-bottom, 0px)); font-size: var(--fs-s); line-height: 1; color: var(--ink-2); }
-.foot > span { white-space: nowrap; }
-.foot__right { display: flex; align-items: center; gap: 18px; }
-.foot a { text-decoration: none; }
-/* The icons stay 15px; the area that takes a tap is 33 by 44px, pulled back so nothing moves. */
-.soc { display: inline-flex; align-items: center; justify-content: center; width: 33px; height: 44px; margin: -14px -9px; color: var(--ink-2); }
-.soc svg { width: 15px; height: 15px; display: block; }
-@media (hover: hover) {
-  .soc:hover { color: var(--ink); }
-}
+.foot { margin-top: auto; padding-block: 24px calc(36px + env(safe-area-inset-bottom, 0px)); font-size: var(--fs-s); line-height: 1; color: var(--ink-2); }
 
 /* ---------- Enquiry ---------- */
 .enquiry {
@@ -163,13 +150,27 @@ a { color: inherit; }
 .flabel .opt-tag { color: var(--ink-3); margin-left: 4px; }
 .hint { margin: 0; color: var(--ink-2); font-size: var(--fs-s); line-height: 1.5; }
 .input {
-  width: 100%; min-width: 0; padding: 8px 0 9px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+  width: 100%; min-width: 0; padding: 8px 0 9px; border: 0; border-bottom: 1px solid var(--field); border-radius: 0;
   background-color: transparent; color: var(--ink); font-size: 16px; line-height: 1.4;
 }
 .input:focus { outline: none; border-bottom-color: var(--ink); box-shadow: none; }
 .input::placeholder { color: var(--ink-3); opacity: 1; }
 textarea.input { min-height: 72px; resize: vertical; }
 @media (hover: hover) and (pointer: fine) { .input { font-size: var(--fs); line-height: 1.55; } }
+
+.facts { margin: 8px 0; border-top: 1px solid var(--rule); }
+.facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.facts dt { font-size: var(--fs-s); color: var(--ink-2); }
+.facts dd { margin: 0; }
+.choices { margin: 0; padding: 0; border: 0; }
+.choices legend { padding: 0; margin-bottom: 4px; }
+.choice { display: flex; align-items: center; gap: 12px; min-height: 40px; cursor: pointer; }
+.choice input { appearance: none; flex: none; width: 14px; height: 14px; margin: 0; border: 1px solid var(--field); border-radius: 50%; }
+.choice input:checked { border-color: var(--ink); background: radial-gradient(circle, var(--ink) 0 3.5px, transparent 4px); }
+.choice input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.choice span { color: var(--ink-2); }
+.choice input:checked + span { color: var(--ink); }
+.choices[aria-invalid="true"] .choice input { border-color: var(--error); }
 
 .trap { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
 .cta {
@@ -178,7 +179,6 @@ textarea.input { min-height: 72px; resize: vertical; }
   font-variant-numeric: tabular-nums; transition: background-color 0.2s;
 }
 .cta:disabled { opacity: 0.45; cursor: default; }
-.cta--main { width: 240px; max-width: 100%; }
 .textbtn--small { padding: 6px 0; font-size: var(--fs-s); font-weight: 500; letter-spacing: var(--track); text-transform: uppercase; }
 .status { margin: 0; }
 .status:empty { display: none; }
@@ -213,46 +213,22 @@ textarea.input { min-height: 72px; resize: vertical; }
 </head>
 <body>
 
-<header class="bar small"><span>HANNON TAN</span></header>
+<header class="bar small"><span>HANNON TAN</span><button class="textbtn bar__cta" id="cta" type="button" data-open data-cta>Enquire</button></header>
 
 <main class="wrap">
+  <h1 class="vh">Signet 01 by Jim Hannon-Tan</h1>
   <figure class="plate">
-    <svg class="spiral" viewBox="-1.95 -1.95 923.9 923.9" role="img" aria-label="The twelve-turn labyrinth on the face of Signet 01, drawn as a single unbroken line"><path d="M0 920 L920 920 L920 0 L0 0 L0 880 L880 880 L880 40 L40 40 L40 840 L840 840 L840 80 L80 80 L80 800 L800 800 L800 120 L120 120 L120 760 L760 760 L760 160 L160 160 L160 720 L720 720 L720 200 L200 200 L200 680 L680 680 L680 240 L240 240 L240 640 L640 640 L640 280 L280 280 L280 600 L600 600 L600 320 L320 320 L320 560 L560 560 L560 360 L360 360 L360 520 L520 520 L520 400 L400 400 L400 480 L480 480 L480 440 L440 440" pathLength="1" fill="none" stroke="currentColor" stroke-width="3.9" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+    <svg class="spiral" viewBox="-1.95 -1.95 923.9 923.9" role="img" aria-label="The twelve-turn labyrinth on the face of Signet 01, drawn as a single unbroken line"><path d="M0 920 L920 920 L920 0 L0 0 L0 880 L880 880 L880 40 L40 40 L40 840 L840 840 L840 80 L80 80 L80 800 L800 800 L800 120 L120 120 L120 760 L760 760 L760 160 L160 160 L160 720 L720 720 L720 200 L200 200 L200 680 L680 680 L680 240 L240 240 L240 640 L640 640 L640 280 L280 280 L280 600 L600 600 L600 320 L320 320 L320 560 L560 560 L560 360 L360 360 L360 520 L520 520 L520 400 L400 400 L400 480 L480 480 L480 440 L440 440" pathLength="1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></svg>
   </figure>
 
-  <div class="cols">
-    <section class="row about" aria-labelledby="name">
-      <div>
-        <h1 class="title" id="name">Signet 01</h1>
-        <p class="maker">Jim Hannon-Tan, 2026</p>
-      </div>
-      <div>
-        <p class="p seal">A ring that seals your word.</p>
-        <p class="p">A signet once pressed its owner&rsquo;s mark into wax. Signet 01 seals again.</p>
-        <p class="p">Write a sentence on your phone and touch the ring to it. The ring signs those exact words, creating a dated public record anyone can check.</p>
-      </div>
-    </section>
+  <noscript><p class="p" style="margin-top:12px;color:var(--ink-2)">Please enable JavaScript to send an enquiry.</p></noscript>
 
-    <section class="row offer" aria-labelledby="edition">
-      <h2 class="label" id="edition">Founding Edition</h2>
-      <div>
-        <dl class="terms">
-          <div><dt>Material</dt><dd>Sterling silver</dd></div>
-          <div><dt>Edition</dt><dd>Ten numbered rings</dd></div>
-        </dl>
-        <button class="cta" id="cta" type="button" data-open data-cta>Enquire</button>
-        <noscript><p class="p" style="margin-top:12px;color:var(--ink-2)">Please enable JavaScript to send an enquiry.</p></noscript>
-      </div>
-    </section>
+  <!-- Hidden for now (Jim, 30 Nov 2026). Remove the two "hidden" attributes to bring these back. -->
+  <div class="cols" hidden>
+    <p class="name">Signet 01</p>
+    <p class="lead">Mark your word.</p>
   </div>
-
-  <footer class="foot">
-    <span>&copy;2026 &middot; Adelaide, Australia</span>
-    <span class="foot__right">
-      <a class="soc" href="https://x.com/phygicoil" target="_blank" rel="me noopener" aria-label="Jim Hannon-Tan on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-      <a class="soc" href="https://www.instagram.com/hannontan" target="_blank" rel="noopener" aria-label="HANNON TAN on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
-    </span>
-  </footer>
+  <footer class="foot" hidden>&copy;2026 &middot; Adelaide, Australia</footer>
 </main>
 
 <dialog class="enquiry" id="enquiry" aria-labelledby="enq-title">
@@ -263,7 +239,13 @@ textarea.input { min-height: 72px; resize: vertical; }
     </div>
     <div class="dlg__intro" id="enq-intro">
       <h2 class="dlg__title" id="enq-title" tabindex="-1">Enquire</h2>
-      <p class="p">For one of ten Founding Edition rings. Jim replies personally.</p>
+      <p class="p">Signet 01 is a silver signet ring by Jim Hannon&#8209;Tan. Touched to a phone, it seals a written message with a mark that anyone can verify and no one can forge.</p>
+      <dl class="facts">
+        <div><dt>Edition</dt><dd>Ten numbered rings</dd></div>
+        <div><dt>Material</dt><dd>Sterling silver</dd></div>
+        <div><dt>Delivery</dt><dd>From March 2027</dd></div>
+      </dl>
+      <p class="p">Jim reads and answers every enquiry himself.</p>
     </div>
     <form class="form" id="enquiry-form" novalidate>
       <div class="field">
@@ -275,8 +257,19 @@ textarea.input { min-height: 72px; resize: vertical; }
         <input class="input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
       </div>
       <div class="field">
-        <label class="flabel" for="f-note">How do you imagine using your Signet? <span class="opt-tag">Optional</span></label>
-        <textarea class="input" id="f-note" name="note" rows="4" placeholder="A few words is plenty. Your ring size is welcome, if you know it."></textarea>
+        <label class="flabel" for="f-place">City and country</label>
+        <input class="input" id="f-place" name="place" type="text" autocomplete="off" required>
+      </div>
+      <fieldset class="field choices" id="f-why">
+        <legend class="flabel">What brings you here?</legend>
+        <label class="choice"><input type="radio" name="why" value="To own one of the ten"><span>I would like to own one of the ten</span></label>
+        <label class="choice"><input type="radio" name="why" value="Press or editorial"><span>I am writing about it, or work in press</span></label>
+        <label class="choice"><input type="radio" name="why" value="Gallery, retail or collaboration"><span>A gallery, a shop or a collaboration</span></label>
+        <label class="choice"><input type="radio" name="why" value="Following the project"><span>I am following the project</span></label>
+      </fieldset>
+      <div class="field">
+        <label class="flabel" for="f-note">Tell Jim a little more <span class="opt-tag">Optional</span></label>
+        <textarea class="input" id="f-note" name="note" rows="3" placeholder="What you do, how you would use the ring, your ring size if you know it."></textarea>
       </div>
       <input class="trap" id="f-check" name="botcheck" type="checkbox" tabindex="-1" aria-hidden="true">
       <button class="cta" id="send" type="submit">Send request</button>
@@ -316,6 +309,9 @@ textarea.input { min-height: 72px; resize: vertical; }
   var nameEl = document.getElementById("f-name");
   var emailEl = document.getElementById("f-email");
   var noteEl = document.getElementById("f-note");
+  var placeEl = document.getElementById("f-place");
+  var whyEl = document.getElementById("f-why");
+  function why() { var c = whyEl.querySelector("input:checked"); return c ? c.value : ""; }
   var trapEl = document.getElementById("f-check");
   var ctas = all("[data-cta]");
   var lastTrigger = null;
@@ -384,6 +380,8 @@ textarea.input { min-height: 72px; resize: vertical; }
 
   emailEl.addEventListener("input", function () { emailEl.removeAttribute("aria-invalid"); });
   nameEl.addEventListener("input", function () { nameEl.removeAttribute("aria-invalid"); });
+  placeEl.addEventListener("input", function () { placeEl.removeAttribute("aria-invalid"); });
+  whyEl.addEventListener("change", function () { whyEl.removeAttribute("aria-invalid"); });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -402,6 +400,18 @@ textarea.input { min-height: 72px; resize: vertical; }
       emailEl.focus();
       return;
     }
+    if (!placeEl.value.trim()) {
+      say("Please enter your city and country.", "error");
+      placeEl.setAttribute("aria-invalid", "true");
+      placeEl.focus();
+      return;
+    }
+    if (!why()) {
+      say("Please choose what brings you here.", "error");
+      whyEl.setAttribute("aria-invalid", "true");
+      whyEl.querySelector("input").focus();
+      return;
+    }
     if (!FORM_KEY) {
       say("Preview only. This form sends once the Web3Forms key is added.", "note");
       return;
@@ -409,11 +419,13 @@ textarea.input { min-height: 72px; resize: vertical; }
 
     var payload = {
       access_key: FORM_KEY,
-      subject: "Signet 01 enquiry",
+      subject: "Signet 01 enquiry: " + why(),
       from_name: "The Signet",
       replyto: email,
       name: nameEl.value.trim(),
       email: email,
+      location: placeEl.value.trim(),
+      interest: why(),
       message: noteEl.value.trim() || "No message",
       page: "hannontan.com"
     };
