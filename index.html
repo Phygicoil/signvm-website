@@ -19,13 +19,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Geist:wght@400;500;600&display=swap">
 <style>
 /* Holding page, until the photographs are published. The wordmark at the top left, one Enquire at the top right,
    and the face of the ring as one thin unbroken line. Nothing else shows: the name, the line and
    the footer under the drawing are kept in the markup but hidden (Jim, 30 Nov 2026). Everything a
-   visitor learns is in the enquiry panel, so the panel says what the ring is, gives the edition,
-   and asks enough to sort the enquiries. One screen, no scrolling. Geist only. */
+   visitor learns is in the enquiry panel: two lines on the ring and the edition, then five
+   one-line fields in small type, enough to sort the enquiries (Jim, 10 Dec 2026: clean and minimal). One screen, no scrolling. Geist, with
+   EB Garamond in the panel so it reads as a page of the presentation (Signet-01_preview2.pdf). */
 :root {
   --paper: #0B0B0B;
   --plate: transparent;
@@ -41,6 +42,8 @@
   --error: #E8A08C;
   --scrim: rgba(0, 0, 0, 0.6);
   --sans: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* The serif of the Signet 01 presentation, used only in the enquiry panel for its name and opening lines. */
+  --serif: "EB Garamond", Garamond, "Times New Roman", serif;
   /* Type: three sizes only. 40px for the title (32px on phones), 16px for text, 12px for
      everything small. All of it sits on lines 26px apart. Small type is nudged down by --sit
      so its baseline lands on the same line as 16px text beside it. */
@@ -107,18 +110,20 @@ a { color: inherit; }
 }
 @media (max-width: 520px) {
   .lead { font-size: 32px; }
-  .dlg__title { font-size: 32px; }
 }
 
 /* ---------- Footer ---------- */
 .foot { margin-top: auto; padding-block: 24px calc(36px + env(safe-area-inset-bottom, 0px)); font-size: var(--fs-s); line-height: 1; color: var(--ink-2); }
 
 /* ---------- Enquiry ---------- */
+/* A narrow, quiet panel set like the presentation's Founding Edition page: the name and two opening
+   lines in the serif, then rows under hairlines, each with a small capital label on the left and the
+   answer on the right. */
 .enquiry {
-  width: min(460px, calc(100vw - 32px)); max-width: none;
+  width: min(400px, calc(100vw - 32px)); max-width: none;
   max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
   padding: 0; overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 0;
-  background: var(--paper); color: var(--ink);
+  background: var(--paper); color: var(--ink); font-size: 14px; line-height: 22px;
 }
 .enquiry::backdrop { background: var(--scrim); }
 /* As a panel over the page it takes a solid panel colour, a step up from the page, so its edge shows. Full screen, it stays on paper. */
@@ -126,65 +131,56 @@ a { color: inherit; }
 @media (max-width: 640px) {
   .enquiry { width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; }
 }
-.dlg { display: grid; row-gap: 24px; padding: 8px 24px 28px; }
+.dlg { display: grid; row-gap: 24px; padding: 14px 28px 32px; }
 @media (max-width: 640px) {
-  .dlg { padding: calc(4px + env(safe-area-inset-top, 0px)) var(--m) calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .dlg { padding: calc(8px + env(safe-area-inset-top, 0px)) var(--m) calc(32px + env(safe-area-inset-bottom, 0px)); }
 }
-.dlg__bar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding-top: 12px; }
-.dlg__name { font-weight: 500; font-variant-numeric: tabular-nums; }
-.dlg__close { appearance: none; padding: 10px 0 10px 16px; border: 0; background: none; color: var(--ink); font-size: var(--fs-s); cursor: pointer; }
-@media (hover: hover) { .dlg__close:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.dlg__bar { display: flex; align-items: center; justify-content: flex-end; min-height: 44px; margin-bottom: -24px; }
+.dlg__title { margin: 0 0 6px; font: 400 30px/34px var(--serif); letter-spacing: -0.005em; }
+.dlg__title:focus { outline: none; }
+.dlg__close { appearance: none; padding: 11px 0 11px 16px; border: 0; background: none; color: var(--ink-2); font-size: var(--fs-s); line-height: 22px; cursor: pointer; }
+@media (hover: hover) { .dlg__close:hover { color: var(--ink); } }
 .textbtn {
   appearance: none; padding: 10px 0; border: 0; background: none; color: var(--ink); cursor: pointer;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
 }
-.dlg__intro { display: grid; row-gap: 8px; }
-.dlg__intro .p { color: var(--ink-2); }
-.done { display: grid; row-gap: 8px; padding-bottom: 8px; }
-.done .cta { margin-top: 24px; }
-.dlg__title { margin: 0; font-size: 40px; font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; }
-.dlg__title:focus { outline: none; }
-.form { display: grid; row-gap: 22px; padding-top: 22px; border-top: 1px solid var(--rule); }
-.field { display: grid; row-gap: 2px; min-width: 0; }
-.flabel { color: var(--ink-2); font-size: var(--fs-s); line-height: 1.5; }
-.flabel .opt-tag { color: var(--ink-3); margin-left: 4px; }
-.hint { margin: 0; color: var(--ink-2); font-size: var(--fs-s); line-height: 1.5; }
+.dlg__intro { display: grid; row-gap: 0; }
+.dlg__intro .p { color: var(--ink); font: 400 18px/24px var(--serif); }
+.dlg__intro .facts { margin-top: 14px; color: var(--ink-2); font: 400 var(--fs-s)/20px var(--sans); }
+.done { display: grid; row-gap: 0; }
+.done .p { font: 400 18px/24px var(--serif); }
+.done .cta { margin-top: 28px; }
+.form { display: grid; border-top: 1px solid var(--rule); }
+.field { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: baseline; border-bottom: 1px solid var(--rule); transition: border-color 0.2s; }
+.field:focus-within { border-bottom-color: var(--ink); }
+.field:has([aria-invalid="true"]) { border-bottom-color: var(--error); }
+.flabel { color: var(--ink-2); font-size: 10px; letter-spacing: var(--track); text-transform: uppercase; }
 .input {
-  width: 100%; min-width: 0; padding: 8px 0 9px; border: 0; border-bottom: 1px solid var(--field); border-radius: 0;
-  background-color: transparent; color: var(--ink); font-size: 16px; line-height: 1.4;
+  width: 100%; min-width: 0; margin: 0; padding: 11px 0; border: 0; border-radius: 0;
+  background-color: transparent; color: var(--ink); font-size: 16px; line-height: 22px;
 }
-.input:focus { outline: none; border-bottom-color: var(--ink); box-shadow: none; }
+.input:focus { outline: none; box-shadow: none; }
 .input::placeholder { color: var(--ink-3); opacity: 1; }
-textarea.input { min-height: 72px; resize: vertical; }
-@media (hover: hover) and (pointer: fine) { .input { font-size: var(--fs); line-height: 1.55; } }
-
-.facts { margin: 8px 0; border-top: 1px solid var(--rule); }
-.facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
-.facts dt { font-size: var(--fs-s); color: var(--ink-2); }
-.facts dd { margin: 0; }
-.choices { margin: 0; padding: 0; border: 0; }
-.choices legend { padding: 0; margin-bottom: 4px; }
-.choice { display: flex; align-items: center; gap: 12px; min-height: 40px; cursor: pointer; }
-.choice input { appearance: none; flex: none; width: 14px; height: 14px; margin: 0; border: 1px solid var(--field); border-radius: 50%; }
-.choice input:checked { border-color: var(--ink); background: radial-gradient(circle, var(--ink) 0 3.5px, transparent 4px); }
-.choice input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.choice span { color: var(--ink-2); }
-.choice input:checked + span { color: var(--ink); }
-.choices[aria-invalid="true"] .choice input { border-color: var(--error); }
+textarea.input { display: block; min-height: 44px; resize: none; field-sizing: content; }
+select.input { appearance: none; padding-right: 20px; cursor: pointer; text-overflow: ellipsis;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 9 6'%3E%3Cpath d='M.5.75l4 4 4-4' fill='none' stroke='%23A59E94'/%3E%3C/svg%3E") no-repeat right 2px center; }
+select.input:has(option[value=""]:checked) { color: var(--ink-3); }
+select.input option { color: var(--ink); background: var(--panel); }
+/* Small type where there is a mouse. On a touch screen the answers stay at 16px, so the phone does not zoom in. */
+@media (hover: hover) and (pointer: fine) { .input { font-size: 14px; } }
 
 .trap { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
 .cta {
-  appearance: none; width: 100%; height: 48px; padding: 0 20px; border: 0; border-radius: 4px;
+  appearance: none; width: 100%; height: 44px; margin-top: 28px; padding: 0 20px; border: 0; border-radius: 2px;
   background: var(--ink); color: var(--paper); font-size: var(--fs-s); font-weight: 600; letter-spacing: var(--track); text-transform: uppercase; cursor: pointer;
   font-variant-numeric: tabular-nums; transition: background-color 0.2s;
 }
 .cta:disabled { opacity: 0.45; cursor: default; }
 .textbtn--small { padding: 6px 0; font-size: var(--fs-s); font-weight: 500; letter-spacing: var(--track); text-transform: uppercase; }
-.status { margin: 0; }
+.status { margin: 12px 0 0; font-size: var(--fs-s); line-height: 20px; }
 .status:empty { display: none; }
 .status[data-kind="note"] { color: var(--ink-2); }
 .status[data-kind="error"] { color: var(--error); }
-.input[aria-invalid="true"] { border-bottom-color: var(--error); }
 
 @media (hover: hover) {
   .cta:not(:disabled):hover { background: var(--hover); }
@@ -234,50 +230,53 @@ textarea.input { min-height: 72px; resize: vertical; }
 <dialog class="enquiry" id="enquiry" aria-labelledby="enq-title">
   <div class="dlg">
     <div class="dlg__bar">
-      <span class="dlg__name">SIGNET 01</span>
       <button class="dlg__close" id="close" type="button">Close</button>
     </div>
     <div class="dlg__intro" id="enq-intro">
-      <h2 class="dlg__title" id="enq-title" tabindex="-1">Enquire</h2>
-      <p class="p">Signet 01 is a silver signet ring by Jim Hannon&#8209;Tan. Touched to a phone, it seals a written message with a mark that anyone can verify and no one can forge.</p>
-      <dl class="facts">
-        <div><dt>Edition</dt><dd>Ten numbered rings</dd></div>
-        <div><dt>Material</dt><dd>Sterling silver</dd></div>
-        <div><dt>Delivery</dt><dd>From March 2027</dd></div>
-      </dl>
-      <p class="p">Jim reads and answers every enquiry himself.</p>
+      <h2 class="dlg__title" id="enq-title" tabindex="-1">Signet 01</h2>
+      <p class="p">A signet once sealed a letter in wax.</p>
+      <p class="p">This one seals your word in code.</p>
+      <p class="p facts">Sterling silver. Ten numbered rings, each made to the wearer&rsquo;s size. Delivery from March 2027.</p>
     </div>
     <form class="form" id="enquiry-form" novalidate>
       <div class="field">
         <label class="flabel" for="f-name">Name</label>
-        <input class="input" id="f-name" name="name" type="text" autocomplete="name" required>
+        <input class="input" id="f-name" name="name" type="text" autocomplete="name">
       </div>
       <div class="field">
         <label class="flabel" for="f-email">Email</label>
         <input class="input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
       </div>
       <div class="field">
-        <label class="flabel" for="f-place">City and country</label>
-        <input class="input" id="f-place" name="place" type="text" autocomplete="off" required>
+        <label class="flabel" for="f-place">City</label>
+        <input class="input" id="f-place" name="place" type="text" autocomplete="off" placeholder="City, country">
       </div>
-      <fieldset class="field choices" id="f-why">
-        <legend class="flabel">What brings you here?</legend>
-        <label class="choice"><input type="radio" name="why" value="To own one of the ten"><span>I would like to own one of the ten</span></label>
-        <label class="choice"><input type="radio" name="why" value="Press or editorial"><span>I am writing about it, or work in press</span></label>
-        <label class="choice"><input type="radio" name="why" value="Gallery, retail or collaboration"><span>A gallery, a shop or a collaboration</span></label>
-        <label class="choice"><input type="radio" name="why" value="Following the project"><span>I am following the project</span></label>
-      </fieldset>
       <div class="field">
-        <label class="flabel" for="f-note">Tell Jim a little more <span class="opt-tag">Optional</span></label>
-        <textarea class="input" id="f-note" name="note" rows="3" placeholder="What you do, how you would use the ring, your ring size if you know it."></textarea>
+        <label class="flabel" for="f-why">Interest</label>
+        <select class="input" id="f-why" name="why">
+          <option value="" selected>Select</option>
+          <option value="To own one of the ten">To own one of the ten</option>
+          <option value="To see a demonstration">To see a demonstration</option>
+          <option value="Press or editorial">Press or editorial</option>
+          <option value="Gallery, retail or collaboration">Gallery, retail or collaboration</option>
+          <option value="Following the project">Following the project</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="flabel" for="f-size">Ring size</label>
+        <input class="input" id="f-size" name="size" type="text" autocomplete="off" placeholder="If you know it">
+      </div>
+      <div class="field">
+        <label class="flabel" for="f-note">First seal</label>
+        <textarea class="input" id="f-note" name="note" rows="2" placeholder="What would you seal first?"></textarea>
       </div>
       <input class="trap" id="f-check" name="botcheck" type="checkbox" tabindex="-1" aria-hidden="true">
-      <button class="cta" id="send" type="submit">Send request</button>
+      <button class="cta" id="send" type="submit">Send</button>
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </form>
     <div class="done" id="enq-done" hidden>
       <h2 class="dlg__title" id="done-title" tabindex="-1">Thank you.</h2>
-      <p class="p">Your enquiry has been received. Jim will reply by email.</p>
+      <p class="p">Jim will reply by email.</p>
       <button class="cta" id="done-close" type="button">Close</button>
     </div>
   </div>
@@ -310,8 +309,9 @@ textarea.input { min-height: 72px; resize: vertical; }
   var emailEl = document.getElementById("f-email");
   var noteEl = document.getElementById("f-note");
   var placeEl = document.getElementById("f-place");
+  var sizeEl = document.getElementById("f-size");
   var whyEl = document.getElementById("f-why");
-  function why() { var c = whyEl.querySelector("input:checked"); return c ? c.value : ""; }
+  function why() { return whyEl.value; }
   var trapEl = document.getElementById("f-check");
   var ctas = all("[data-cta]");
   var lastTrigger = null;
@@ -382,34 +382,21 @@ textarea.input { min-height: 72px; resize: vertical; }
   nameEl.addEventListener("input", function () { nameEl.removeAttribute("aria-invalid"); });
   placeEl.addEventListener("input", function () { placeEl.removeAttribute("aria-invalid"); });
   whyEl.addEventListener("change", function () { whyEl.removeAttribute("aria-invalid"); });
+  // An error message goes as soon as the visitor answers.
+  function clearError() { if (statusEl.getAttribute("data-kind") === "error") { say(""); } }
+  form.addEventListener("input", clearError);
+  form.addEventListener("change", clearError);
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (trapEl.checked) { return; }
 
-    if (!nameEl.value.trim()) {
-      say("Please enter your name.", "error");
-      nameEl.setAttribute("aria-invalid", "true");
-      nameEl.focus();
-      return;
-    }
+    // Only the email address is required: it is how Jim replies.
     var email = emailEl.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       say("Please enter a valid email address.", "error");
       emailEl.setAttribute("aria-invalid", "true");
       emailEl.focus();
-      return;
-    }
-    if (!placeEl.value.trim()) {
-      say("Please enter your city and country.", "error");
-      placeEl.setAttribute("aria-invalid", "true");
-      placeEl.focus();
-      return;
-    }
-    if (!why()) {
-      say("Please choose what brings you here.", "error");
-      whyEl.setAttribute("aria-invalid", "true");
-      whyEl.querySelector("input").focus();
       return;
     }
     if (!FORM_KEY) {
@@ -419,13 +406,15 @@ textarea.input { min-height: 72px; resize: vertical; }
 
     var payload = {
       access_key: FORM_KEY,
-      subject: "Signet 01 enquiry: " + why(),
+      subject: why() ? "Signet 01 enquiry: " + why() : "Signet 01 enquiry",
       from_name: "The Signet",
       replyto: email,
-      name: nameEl.value.trim(),
+      name: nameEl.value.trim() || "Not given",
       email: email,
-      location: placeEl.value.trim(),
-      interest: why(),
+      location: placeEl.value.trim() || "Not given",
+      interest: why() || "Not given",
+      ring_size: sizeEl.value.trim() || "Not given",
+      first_seal: noteEl.value.trim() || "Not given",
       message: noteEl.value.trim() || "No message",
       page: "hannontan.com"
     };
